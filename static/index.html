@@ -3,111 +3,238 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Audio Converter (AAC → WAV)</title>
+  <title>Audio Converter</title>
   <style>
-    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 24px; }
-    .card { max-width: 720px; border: 1px solid #e5e7eb; border-radius: 14px; padding: 18px; }
-    .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-    label { font-size: 14px; color: #111827; }
-    input[type="number"] { width: 110px; padding: 6px 8px; }
-    button { padding: 10px 12px; border-radius: 10px; border: 1px solid #111827; background: #111827; color: white; cursor: pointer; }
-    button:disabled { opacity: .55; cursor: not-allowed; }
-    .muted { color: #6b7280; font-size: 13px; }
-    .log { white-space: pre-wrap; background: #0b1020; color: #e5e7eb; padding: 12px; border-radius: 12px; margin-top: 14px; font-size: 13px; }
-    a { color: #2563eb; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      margin: 24px;
+      background: #f8fafc;
+      color: #111827;
+    }
+    .card {
+      max-width: 820px;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 20px;
+      background: #fff;
+      box-shadow: 0 10px 25px rgba(0,0,0,.04);
+    }
+    .row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 12px;
+    }
+    label {
+      font-size: 14px;
+      color: #111827;
+      min-width: 80px;
+    }
+    input[type="number"],
+    select,
+    input[type="file"] {
+      padding: 8px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      background: white;
+    }
+    button {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid #111827;
+      background: #111827;
+      color: white;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+    .muted {
+      color: #6b7280;
+      font-size: 13px;
+    }
+    .log {
+      white-space: pre-wrap;
+      background: #0b1020;
+      color: #e5e7eb;
+      padding: 12px;
+      border-radius: 12px;
+      margin-top: 14px;
+      font-size: 13px;
+    }
+    .download-box {
+      margin-top: 12px;
+    }
+    a {
+      color: #2563eb;
+      text-decoration: none;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      background: #eef2ff;
+      color: #3730a3;
+      border-radius: 999px;
+      padding: 4px 10px;
+      margin-left: 8px;
+    }
   </style>
 </head>
 <body>
   <div class="card">
-    <h2 style="margin:0 0 6px 0;">AAC → WAV 변환</h2>
-    <div class="muted">파일을 업로드하면 서버(FFmpeg)가 WAV로 변환하고 다운로드 링크를 제공합니다.</div>
+    <h2 style="margin:0 0 6px 0;">오디오 컨버터</h2>
+    <div class="muted">
+      업로드한 오디오를 원하는 출력 포맷으로 변환합니다.
+      예: AAC → WAV, MP3 → FLAC, M4A → MP3
+    </div>
 
     <hr style="border:none;border-top:1px solid #e5e7eb;margin:14px 0;" />
 
     <div class="row">
-      <label>파일 선택</label>
-      <input id="file" type="file" accept=".aac,.m4a,audio/aac,audio/mp4,audio/*" />
+      <label for="file">파일 선택</label>
+      <input id="file" type="file" accept="audio/*,.aac,.mp3,.wav,.m4a,.flac,.ogg,.webm,.opus" />
+      <span id="fileInfo" class="muted"></span>
     </div>
 
-    <div class="row" style="margin-top:10px;">
-      <label>샘플레이트</label>
+    <div class="row">
+      <label for="sourceFormat">입력 포맷</label>
+      <select id="sourceFormat">
+        <option value="auto" selected>auto (자동 감지)</option>
+        <option value="aac">aac</option>
+        <option value="mp3">mp3</option>
+        <option value="wav">wav</option>
+        <option value="m4a">m4a</option>
+        <option value="flac">flac</option>
+        <option value="ogg">ogg</option>
+        <option value="webm">webm</option>
+        <option value="opus">opus</option>
+      </select>
+      <span class="muted">보통은 auto 그대로 두면 됩니다.</span>
+    </div>
+
+    <div class="row">
+      <label for="targetFormat">출력 포맷</label>
+      <select id="targetFormat">
+        <option value="wav" selected>wav</option>
+        <option value="mp3">mp3</option>
+        <option value="flac">flac</option>
+        <option value="aac">aac</option>
+        <option value="m4a">m4a</option>
+        <option value="ogg">ogg</option>
+      </select>
+    </div>
+
+    <div class="row">
+      <label for="sr">샘플레이트</label>
       <input id="sr" type="number" value="16000" min="8000" max="48000" step="1000" />
-      <label style="margin-left:8px;">
+      <label style="min-width:auto;">
         <input id="mono" type="checkbox" checked />
         mono(1ch)
       </label>
     </div>
 
-    <div class="row" style="margin-top:14px;">
+    <div class="row">
       <button id="btn">변환하기</button>
       <span class="muted" id="status"></span>
     </div>
 
     <div class="log" id="log" style="display:none;"></div>
+    <div id="downloadBox" class="download-box"></div>
   </div>
 
-<script>
-  const $ = (id) => document.getElementById(id);
+  <script>
+    const $ = (id) => document.getElementById(id);
 
-  function setStatus(msg) { $("status").textContent = msg || ""; }
-  function log(msg) {
-    const el = $("log");
-    el.style.display = "block";
-    el.textContent = msg;
-  }
-
-  $("btn").addEventListener("click", async () => {
-    const f = $("file").files[0];
-    if (!f) {
-      alert("파일을 선택해주세요.");
-      return;
+    function setStatus(msg) {
+      $("status").textContent = msg || "";
     }
 
-    $("btn").disabled = true;
-    setStatus("업로드/변환 중...");
-    log("");
+    function log(msg) {
+      const el = $("log");
+      el.style.display = "block";
+      el.textContent = msg;
+    }
 
-    try {
-      const fd = new FormData();
-      fd.append("file", f);
-      fd.append("target_sr", String(parseInt($("sr").value || "16000", 10)));
-      fd.append("mono", $("mono").checked ? "true" : "false");
+    function clearDownload() {
+      $("downloadBox").innerHTML = "";
+    }
 
-      const res = await fetch("/api/convert/aac-to-wav", { method: "POST", body: fd });
-      const data = await res.json();
+    $("file").addEventListener("change", () => {
+      const f = $("file").files[0];
+      if (!f) {
+        $("fileInfo").textContent = "";
+        return;
+      }
+      const ext = (f.name.split(".").pop() || "").toLowerCase();
+      $("fileInfo").textContent = `${f.name} (${Math.ceil(f.size / 1024)} KB)`;
+      if (ext) {
+        $("fileInfo").innerHTML += ` <span class="badge">.${ext}</span>`;
+      }
+    });
 
-      if (!res.ok) {
-        throw new Error(data?.detail || "변환 실패");
+    $("btn").addEventListener("click", async () => {
+      const f = $("file").files[0];
+      if (!f) {
+        alert("파일을 선택해주세요.");
+        return;
       }
 
-      const url = data.download_url;
-      setStatus("완료!");
-      log(
-        `job_id: ${data.job_id}\n` +
-        `saved_as: ${data.saved_as}\n` +
-        `download: ${location.origin}${url}\n\n` +
-        `아래 링크로 다운로드:\n${location.origin}${url}`
-      );
+      $("btn").disabled = true;
+      setStatus("업로드/변환 중...");
+      log("");
+      clearDownload();
 
-      const a = document.createElement("a");
-      a.href = url;
-      a.textContent = "변환된 WAV 다운로드";
-      a.style.display = "inline-block";
-      a.style.marginTop = "10px";
+      try {
+        const fd = new FormData();
+        fd.append("file", f);
+        fd.append("source_format", $("sourceFormat").value);
+        fd.append("target_format", $("targetFormat").value);
+        fd.append("target_sr", String(parseInt($("sr").value || "16000", 10)));
+        fd.append("mono", $("mono").checked ? "true" : "false");
 
-      // log 영역 아래에 링크 추가
-      const logEl = $("log");
-      logEl.appendChild(document.createElement("div"));
-      logEl.appendChild(a);
+        const res = await fetch("/api/convert", {
+          method: "POST",
+          body: fd,
+        });
 
-    } catch (e) {
-      setStatus("에러");
-      log(String(e));
-      alert(String(e));
-    } finally {
-      $("btn").disabled = false;
-    }
-  });
-</script>
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data?.detail || "변환 실패");
+        }
+
+        const url = data.download_url;
+        setStatus("완료!");
+
+        log(
+          `원본 파일: ${data.original_filename}\n` +
+          `입력 포맷 설정: ${data.source_format}\n` +
+          `감지된 확장자: ${data.detected_input_ext}\n` +
+          `출력 포맷: ${data.target_format}\n` +
+          `샘플레이트: ${data.target_sr}\n` +
+          `mono: ${data.mono}\n` +
+          `저장 파일: ${data.saved_as}\n` +
+          `다운로드: ${location.origin}${url}`
+        );
+
+        const a = document.createElement("a");
+        a.href = url;
+        a.textContent = `변환된 ${data.target_format.toUpperCase()} 다운로드`;
+        a.style.display = "inline-block";
+        a.style.marginTop = "8px";
+
+        $("downloadBox").appendChild(a);
+
+      } catch (e) {
+        setStatus("에러");
+        log(String(e));
+        alert(String(e));
+      } finally {
+        $("btn").disabled = false;
+      }
+    });
+  </script>
 </body>
 </html>

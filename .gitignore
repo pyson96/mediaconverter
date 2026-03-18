@@ -1,2 +1,5 @@
 /venv
 /__pycache__
+*.aac
+*.wav
+*.mp3

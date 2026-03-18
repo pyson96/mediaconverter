@@ -1,0 +1,86 @@
+2026-03-13 18:27:27,779 | INFO | audio_converter | REQ GET /
+2026-03-13 18:27:27,808 | INFO | audio_converter | RES GET / -> 200
+2026-03-13 18:27:27,827 | INFO | audio_converter | REQ HEAD /
+2026-03-13 18:27:27,829 | INFO | audio_converter | RES HEAD / -> 405
+2026-03-13 18:27:27,852 | INFO | audio_converter | REQ GET /static/main.css
+2026-03-13 18:27:28,222 | INFO | audio_converter | RES GET /static/main.css -> 200
+2026-03-13 18:27:47,418 | INFO | audio_converter | REQ POST /api/convert
+2026-03-13 18:27:47,464 | INFO | audio_converter | Convert start | job_id=e5524605bafc49deb2f3cf184f065034 | file=Sample Breakdown_ Moby - Porcelain.mp3 | source=mp3 | target=aac | sr=16000 | mono=True
+2026-03-13 18:27:47,744 | INFO | audio_converter | Convert success | job_id=e5524605bafc49deb2f3cf184f065034 | output=e5524605bafc49deb2f3cf184f065034.aac | ffmpeg_stdout=
+2026-03-13 18:27:47,745 | INFO | audio_converter | RES POST /api/convert -> 200
+2026-03-13 18:29:13,203 | INFO | audio_converter | REQ GET /api/download/e5524605bafc49deb2f3cf184f065034.aac
+2026-03-13 18:29:13,204 | INFO | audio_converter | REQ HEAD /api/download/e5524605bafc49deb2f3cf184f065034.aac
+2026-03-13 18:29:13,204 | INFO | audio_converter | Download | filename=e5524605bafc49deb2f3cf184f065034.aac
+2026-03-13 18:29:13,205 | INFO | audio_converter | RES HEAD /api/download/e5524605bafc49deb2f3cf184f065034.aac -> 405
+2026-03-13 18:29:13,206 | INFO | audio_converter | RES GET /api/download/e5524605bafc49deb2f3cf184f065034.aac -> 200
+2026-03-13 18:32:01,534 | INFO | audio_converter | REQ GET /mp3-to-aac
+2026-03-13 18:32:01,535 | INFO | audio_converter | SEO page | src=mp3 | dst=aac
+2026-03-13 18:32:01,565 | INFO | audio_converter | RES GET /mp3-to-aac -> 200
+2026-03-13 18:32:01,580 | INFO | audio_converter | REQ GET /audio/static/main.css
+2026-03-13 18:32:01,581 | INFO | audio_converter | REQ HEAD /mp3-to-aac
+2026-03-13 18:32:01,582 | INFO | audio_converter | RES GET /audio/static/main.css -> 404
+2026-03-13 18:32:01,583 | INFO | audio_converter | RES HEAD /mp3-to-aac -> 405
+2026-03-13 18:32:02,124 | INFO | audio_converter | REQ GET /mp3-to-aac
+2026-03-13 18:32:02,125 | INFO | audio_converter | SEO page | src=mp3 | dst=aac
+2026-03-13 18:32:02,125 | INFO | audio_converter | RES GET /mp3-to-aac -> 200
+2026-03-13 18:32:02,141 | INFO | audio_converter | REQ GET /audio/static/main.css
+2026-03-13 18:32:02,141 | INFO | audio_converter | RES GET /audio/static/main.css -> 404
+2026-03-13 18:32:03,508 | INFO | audio_converter | REQ GET /mp3-to-aac
+2026-03-13 18:32:03,509 | INFO | audio_converter | SEO page | src=mp3 | dst=aac
+2026-03-13 18:32:03,509 | INFO | audio_converter | RES GET /mp3-to-aac -> 200
+2026-03-13 18:32:03,525 | INFO | audio_converter | REQ GET /audio/static/main.css
+2026-03-13 18:32:03,525 | INFO | audio_converter | RES GET /audio/static/main.css -> 404
+2026-03-13 18:32:03,891 | INFO | audio_converter | REQ GET /mp3-to-aac
+2026-03-13 18:32:03,892 | INFO | audio_converter | SEO page | src=mp3 | dst=aac
+2026-03-13 18:32:03,893 | INFO | audio_converter | RES GET /mp3-to-aac -> 200
+2026-03-13 18:32:03,908 | INFO | audio_converter | REQ GET /audio/static/main.css
+2026-03-13 18:32:03,909 | INFO | audio_converter | RES GET /audio/static/main.css -> 404
+2026-03-13 18:32:20,463 | INFO | audio_converter | REQ HEAD /
+2026-03-13 18:32:20,464 | INFO | audio_converter | RES HEAD / -> 405
+2026-03-13 18:32:20,465 | INFO | audio_converter | REQ GET /
+2026-03-13 18:32:20,493 | INFO | audio_converter | RES GET / -> 200
+2026-03-13 18:32:20,530 | INFO | audio_converter | REQ GET /static/main.css
+2026-03-13 18:32:20,900 | INFO | audio_converter | RES GET /static/main.css -> 304
+2026-03-13 18:32:30,878 | INFO | audio_converter | REQ POST /api/convert
+2026-03-13 18:32:30,920 | INFO | audio_converter | Convert start | job_id=61eff59c2df0424a823c9f2b967e1536 | file=77608964a2604883b18eb9dede18bd15.aac | source=aac | target=mp3 | sr=16000 | mono=True
+2026-03-13 18:32:31,059 | INFO | audio_converter | Convert success | job_id=61eff59c2df0424a823c9f2b967e1536 | output=61eff59c2df0424a823c9f2b967e1536.mp3 | ffmpeg_stdout=
+2026-03-13 18:32:31,059 | INFO | audio_converter | RES POST /api/convert -> 200
+2026-03-13 18:32:32,177 | INFO | audio_converter | REQ GET /api/download/61eff59c2df0424a823c9f2b967e1536.mp3
+2026-03-13 18:32:32,178 | INFO | audio_converter | REQ HEAD /api/download/61eff59c2df0424a823c9f2b967e1536.mp3
+2026-03-13 18:32:32,178 | INFO | audio_converter | RES HEAD /api/download/61eff59c2df0424a823c9f2b967e1536.mp3 -> 405
+2026-03-13 18:32:32,179 | INFO | audio_converter | Download | filename=61eff59c2df0424a823c9f2b967e1536.mp3
+2026-03-13 18:32:32,180 | INFO | audio_converter | RES GET /api/download/61eff59c2df0424a823c9f2b967e1536.mp3 -> 200
+2026-03-13 19:07:18,728 | INFO | audio_converter | REQ HEAD /
+2026-03-13 19:07:18,729 | INFO | audio_converter | RES HEAD / -> 405
+2026-03-13 19:07:18,754 | INFO | audio_converter | REQ GET /
+2026-03-13 19:07:18,755 | INFO | audio_converter | RES GET / -> 200
+2026-03-13 19:07:19,190 | INFO | audio_converter | REQ GET /static/main.css
+2026-03-13 19:07:19,192 | INFO | audio_converter | RES GET /static/main.css -> 200
+2026-03-13 19:07:41,148 | INFO | audio_converter | REQ POST /api/convert
+2026-03-13 19:07:41,195 | INFO | audio_converter | Convert start | job_id=86d97281452f4a09b16ebeeffb154b61 | file=61eff59c2df0424a823c9f2b967e1536.mp3 | source=mp3 | target=wav | sr=16000 | mono=True
+2026-03-13 19:07:41,259 | INFO | audio_converter | Convert success | job_id=86d97281452f4a09b16ebeeffb154b61 | output=86d97281452f4a09b16ebeeffb154b61.wav | ffmpeg_stdout=
+2026-03-13 19:07:41,260 | INFO | audio_converter | RES POST /api/convert -> 200
+2026-03-13 19:07:45,854 | INFO | audio_converter | REQ GET /api/download/86d97281452f4a09b16ebeeffb154b61.wav
+2026-03-13 19:07:45,855 | INFO | audio_converter | Download | filename=86d97281452f4a09b16ebeeffb154b61.wav
+2026-03-13 19:07:45,856 | INFO | audio_converter | RES GET /api/download/86d97281452f4a09b16ebeeffb154b61.wav -> 200
+2026-03-13 19:07:45,861 | INFO | audio_converter | REQ HEAD /api/download/86d97281452f4a09b16ebeeffb154b61.wav
+2026-03-13 19:07:45,862 | INFO | audio_converter | RES HEAD /api/download/86d97281452f4a09b16ebeeffb154b61.wav -> 405
+2026-03-13 19:07:54,787 | INFO | audio_converter | REQ GET /
+2026-03-13 19:07:54,788 | INFO | audio_converter | RES GET / -> 200
+2026-03-13 19:07:54,789 | INFO | audio_converter | REQ HEAD /
+2026-03-13 19:07:54,790 | INFO | audio_converter | RES HEAD / -> 405
+2026-03-13 19:08:04,641 | INFO | audio_converter | REQ GET /aac-to-wav
+2026-03-13 19:08:04,642 | INFO | audio_converter | SEO page | src=aac | dst=wav
+2026-03-13 19:08:04,643 | INFO | audio_converter | RES GET /aac-to-wav -> 200
+2026-03-13 19:08:04,644 | INFO | audio_converter | REQ HEAD /aac-to-wav
+2026-03-13 19:08:04,645 | INFO | audio_converter | RES HEAD /aac-to-wav -> 405
+2026-03-13 19:16:40,100 | INFO | audio_converter | REQ GET /
+2026-03-13 19:16:40,104 | INFO | audio_converter | RES GET / -> 200
+2026-03-13 19:16:40,122 | INFO | audio_converter | REQ HEAD /
+2026-03-13 19:16:40,122 | INFO | audio_converter | RES HEAD / -> 405
+2026-03-14 10:24:22,101 | INFO | audio_converter | REQ GET /static/main.css
+2026-03-14 10:24:22,467 | INFO | audio_converter | RES GET /static/main.css -> 304
+2026-03-14 10:24:23,685 | INFO | audio_converter | REQ GET /
+2026-03-14 10:24:23,731 | INFO | audio_converter | RES GET / -> 200
+2026-03-14 10:24:24,287 | INFO | audio_converter | REQ HEAD /
+2026-03-14 10:24:24,288 | INFO | audio_converter | RES HEAD / -> 405

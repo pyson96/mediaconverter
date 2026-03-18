@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}" />
+  <link rel="canonical" href="{{ canonical }}" />
+  <link rel="stylesheet" href="/audio/static/main.css" />
+</head>
+<body>
+  <main class="wrap">
+    <article class="card">
+      <h1>{{ title }}</h1>
+      <p class="muted">{{ intro }}</p>
+
+      <section class="converter-box">
+        <div class="row">
+          <label for="file">Select file</label>
+          <input id="file" type="file" accept="audio/*,.aac,.mp3,.wav,.m4a,.flac,.ogg,.webm,.opus" />
+        </div>
+
+        <div class="row">
+          <label>Input</label>
+          <input type="text" value="{{ src }}" readonly />
+        </div>
+
+        <div class="row">
+          <label>Output</label>
+          <input type="text" value="{{ dst }}" readonly />
+        </div>
+
+        <div class="row">
+          <label for="targetSr">Sample rate</label>
+          <input id="targetSr" type="number" value="16000" min="8000" max="48000" step="1000" />
+          <label class="checkbox-label">
+            <input id="mono" type="checkbox" checked />
+            mono(1ch)
+          </label>
+        </div>
+
+        <div class="row">
+          <button id="convertBtn">Convert</button>
+          <span id="status" class="muted"></span>
+        </div>
+
+        <pre id="log" class="log hidden"></pre>
+        <div id="downloadBox"></div>
+      </section>
+
+      <section class="info-block">
+        <h2>About {{ src.upper() }}</h2>
+        <p>{{ src_desc }}</p>
+      </section>
+
+      <section class="info-block">
+        <h2>About {{ dst.upper() }}</h2>
+        <p>{{ dst_desc }}</p>
+      </section>
+
+      <section class="info-block">
+        <h2>FAQ</h2>
+        {% for item in faq_items %}
+        <div class="faq-item">
+          <h3>{{ item.q }}</h3>
+          <p>{{ item.a }}</p>
+        </div>
+        {% endfor %}
+      </section>
+
+      <section class="info-block">
+        <h2>Related converters</h2>
+        <ul class="link-list">
+          {% for item in related_links %}
+          <li><a href="{{ item.href }}">{{ item.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <script>
+    const srcFormat = "{{ src }}";
+    const dstFormat = "{{ dst }}";
+
+    const $ = (id) => document.getElementById(id);
+
+    function setStatus(msg) {
+      $("status").textContent = msg || "";
+    }
+
+    function showLog(msg) {
+      const el = $("log");
+      el.classList.remove("hidden");
+      el.textContent = msg;
+    }
+
+    function clearDownload() {
+      $("downloadBox").innerHTML = "";
+    }
+
+    async function convertAudio() {
+      const file = $("file").files[0];
+      if (!file) {
+        alert("Please select a file.");
+        return;
+      }
+
+      $("convertBtn").disabled = true;
+      setStatus("Converting...");
+      showLog("");
+      clearDownload();
+
+      try {
+        const fd = new FormData();
+        fd.append("file", file);
+        fd.append("source_format", srcFormat);
+        fd.append("target_format", dstFormat);
+        fd.append("target_sr", $("targetSr").value || "16000");
+        fd.append("mono", $("mono").checked ? "true" : "false");
+
+        const res = await fetch("/audio/api/convert", {
+          method: "POST",
+          body: fd
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data?.detail || "Convert failed");
+        }
+
+        setStatus("Done");
+        showLog(
+          `Original: ${data.original_filename}\n` +
+          `Input: ${data.source_format}\n` +
+          `Output: ${data.target_format}\n` +
+          `Sample rate: ${data.target_sr}\n` +
+          `Mono: ${data.mono}\n`
+        );
+
+        const a = document.createElement("a");
+        a.href = `/audio${data.download_url}`;
+        a.textContent = `Download ${data.target_format.toUpperCase()}`;
+        a.className = "download-link";
+        $("downloadBox").appendChild(a);
+
+      } catch (err) {
+        setStatus("Error");
+        showLog(String(err));
+        alert(String(err));
+      } finally {
+        $("convertBtn").disabled = false;
+      }
+    }
+
+    $("convertBtn").addEventListener("click", convertAudio);
+  </script>
+</body>
+</html>
